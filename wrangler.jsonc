@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mousetrap",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "browser": { "binding": "BROWSER" },
+  "r2_buckets": [
+    {
+      "binding": "PDF_STORE",
+      "bucket_name": "mousetrap-pdfs"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mousetrap",
+      "database_id": "5d571776-753e-4b79-b142-be2b63112b9c"
+    }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
+}

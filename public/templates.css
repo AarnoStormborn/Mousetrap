@@ -1,0 +1,300 @@
+@font-face {
+  font-family: Carlito;
+  src: url("/fonts/carlito-latin-400-normal.woff2");
+}
+
+@font-face {
+  font-family: Carlito;
+  font-weight: 700;
+  src: url("/fonts/carlito-latin-700-normal.woff2");
+}
+
+/* One em on the sheet equals one point on the original Letter page. */
+.paper {
+  position: relative;
+  font: 1pt/1.2 Carlito, sans-serif;
+  color: #1f3864;
+  height: 792em;
+  padding: 0 72em 0 74em;
+  display: flex;
+  flex-direction: column;
+  print-color-adjust: exact;
+  break-after: page;
+}
+
+.paper:last-child {
+  break-after: auto;
+}
+
+.paper + .paper {
+  margin-top: 18px;
+}
+
+@media print {
+  .paper + .paper {
+    margin-top: 0;
+  }
+}
+
+.page-number {
+  position: absolute;
+  right: 72em;
+  bottom: 14em;
+}
+
+.continuation {
+  min-height: 34em;
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  .paper {
+    font-size: calc(100cqw / 612);
+  }
+}
+
+.paper span, .paper b {
+  font-size: 11em;
+}
+
+.paper span b {
+  font-size: inherit;
+}
+
+.letterhead {
+  position: relative;
+  text-align: center;
+  padding-top: 66em;
+  height: 243em;
+}
+
+.challan .letterhead {
+  padding-top: 52em;
+  height: 228em;
+}
+
+.letterhead img {
+  position: absolute;
+  left: -12em;
+  top: 29em;
+  width: 97em;
+}
+
+.letterhead h1 {
+  display: inline-block;
+  font-size: 19em;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0 0.25em;
+  border: 0.06em solid;
+}
+
+.phone {
+  position: absolute;
+  top: 72em;
+  right: 0;
+  text-align: right;
+  line-height: 19em;
+}
+
+.challan .phone {
+  top: 58em;
+  right: 16em;
+}
+
+.jurisdiction {
+  margin-top: 18em;
+  text-decoration: underline;
+  text-underline-offset: 2em;
+}
+
+.company {
+  font: bold 37.5em/1.2 Georgia, "Times New Roman", serif;
+  margin-top: 0.3em;
+  letter-spacing: 0.02em;
+}
+
+.trade {
+  margin-top: 4em;
+  line-height: 14em;
+}
+
+.office {
+  margin-top: 4em;
+  white-space: nowrap;
+}
+
+.office span, .trade b {
+  font-size: 11.4em;
+}
+
+.invoice-details {
+  display: grid;
+  grid-template-columns: minmax(0, 60%) minmax(0, 40%);
+  border: 1em solid;
+  border-bottom: 0;
+  min-height: 125em;
+}
+
+.invoice-details > div {
+  padding: 0 9em 0 4em;
+}
+
+.invoice-details > div + div {
+  border-left: 1em solid;
+}
+
+.field, .state, .reference {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+  min-height: 20.5em;
+}
+
+.field {
+  gap: 4em;
+  align-items: flex-start;
+}
+
+.value {
+  flex: 1;
+  border-bottom: 0.08em solid;
+  min-height: 1.25em;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.field .value:only-child {
+  padding-left: 2.4em;
+}
+
+.reference .field {
+  width: 146em;
+}
+
+.reference .field + .field {
+  width: 118em;
+}
+
+.reference.order .field {
+  width: 174em;
+}
+
+.reference.order b {
+  max-width: 55%;
+  overflow-wrap: anywhere;
+}
+
+.receipt {
+  text-align: center;
+  font-size: 9em;
+  line-height: 2;
+}
+
+.invoice {
+  --columns: 166fr 67fr 66fr 67fr 100fr;
+}
+
+.challan {
+  --columns: 253fr 106fr 107fr;
+}
+
+.items {
+  position: relative;
+  flex: 1;
+  border: 1em solid;
+}
+
+.columns, .rules, .line {
+  display: grid;
+  grid-template-columns: var(--columns);
+}
+
+.columns {
+  text-align: center;
+  height: 22em;
+  border-bottom: 1em solid;
+  padding-top: 2em;
+  margin-bottom: 20em;
+}
+
+.rules {
+  position: absolute;
+  inset: 0;
+}
+
+.rules > div + div {
+  border-left: 1em solid;
+}
+
+.line span {
+  padding: 0 0.4em;
+  white-space: pre-line;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.line span:first-child {
+  font-size: 10em;
+  line-height: 1.8;
+}
+
+.totals {
+  position: absolute;
+  right: 0;
+  bottom: 9em;
+  width: 36%;
+  display: grid;
+  grid-template-columns: 40% 60%;
+}
+
+.totals span {
+  padding: 0.65em 0 0 0.4em;
+  height: 1.9em;
+}
+
+.totals span:nth-child(2) {
+  border-top: 0.1em solid;
+}
+
+.rupees, .seller-tax {
+  position: absolute;
+  left: 4em;
+  bottom: 70em;
+}
+
+.seller-tax {
+  left: 14em;
+  bottom: 28em;
+}
+
+.challan .seller-tax {
+  left: 75em;
+}
+
+.paper footer {
+  height: 110em;
+  position: relative;
+}
+
+.paper footer span {
+  position: absolute;
+}
+
+.paper .certification {
+  top: 0.4em;
+  font-size: 8em;
+}
+
+.signed-for {
+  right: 0;
+}
+
+.proprietor, .receiver {
+  top: 5.8em;
+}
+
+.proprietor {
+  right: -0.5em;
+}

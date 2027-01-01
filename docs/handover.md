@@ -1,4 +1,4 @@
-# Kirti Chemicals deployment
+# Mousetrap deployment
 
 ## Access
 
@@ -20,7 +20,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 
 const origin = process.env.MOUSETRAP_URL!;
 const headers = { Authorization: `Bearer ${process.env.MCP_KEY}` };
-const client = new Client({ name: "kirti-agent", version: "1.0.0" });
+const client = new Client({ name: "mousetrap-agent", version: "1.0.0" });
 await client.connect(new StreamableHTTPClientTransport(
   new URL("/api/mcp", origin), { requestInit: { headers } },
 ));

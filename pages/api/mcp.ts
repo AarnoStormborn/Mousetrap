@@ -53,7 +53,7 @@ function form(fields: Record<string, unknown>) {
 }
 
 function serverFor(origin: string) {
-  const server = new McpServer({ name: "kirti-chemicals", version: "1.0.0" });
+  const server = new McpServer({ name: "mousetrap", version: "1.0.0" });
   function tool<T extends z.ZodObject>(name: string, description: string, schema: T,
     execute: (args: z.output<T>) => Promise<object>, readOnly = false) {
     server.registerTool(name, { description, inputSchema: schema as z.ZodObject, annotations: { readOnlyHint: readOnly } },
@@ -76,7 +76,7 @@ function serverFor(origin: string) {
     { kind: "invoice", title: "Tax invoice", version: 1 },
     { kind: "challan", title: "Delivery challan", version: 1, showAmounts: false },
   ];
-  tool("list_templates", "List available Kirti Chemicals layouts.", z.object({}), async () => ({ templates }), true);
+  tool("list_templates", "List available document layouts.", z.object({}), async () => ({ templates }), true);
   tool("get_template", "Get a template and the draft fields it uses.", z.object({ kind: z.enum(["invoice","challan"]) }),
     async ({ kind }) => ({ ...templates.find(t => t.kind === kind), fields: newDraft(todayInIndia()) }), true);
 

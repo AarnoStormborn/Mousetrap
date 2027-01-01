@@ -1,4 +1,4 @@
-# Kirti Chemicals invoice generator
+# Mousetrap invoice generator
 
 ## Phase 1 implementation
 

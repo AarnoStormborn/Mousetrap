@@ -8,8 +8,8 @@ export function Toolbar({ current }: { current: DocumentKind | Section | "histor
   return (
     <header className="toolbar">
       <div className="brand">
-        <img src="/kirti.jpg" alt="" width="40" height="32" />
-        Kirti Chemicals
+        <img src="/mousetrap.png" alt="" width="32" height="32" />
+        Mousetrap
       </div>
       <nav aria-label="Main">
         <Link href="/" aria-current={current === "invoice" ? "page" : undefined}>

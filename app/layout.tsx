@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./workspace.css";
 
 export const metadata: Metadata = {
-  title: "Invoices | Kirti Chemicals",
-  icons: { icon: "/kirti.jpg" },
+  title: "Mousetrap",
+  icons: { icon: "/mousetrap.png" },
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

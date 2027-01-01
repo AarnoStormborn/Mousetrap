@@ -14,18 +14,19 @@ const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options"
 function login(failed = false) {
   return new Response(`<!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Kirti Chemicals</title>
+    <title>Sign in | Mousetrap</title>
+    <link rel="icon" href="/mousetrap.png">
     <style>body{background:#edf1f6;color:#172d50;font:16px system-ui;margin:0;display:grid;place-items:center;min-height:100vh}
     form{background:white;padding:32px;border-radius:12px;width:min(320px,75vw);box-shadow:0 4px 24px #172d5014}
-    h1{font-size:24px;margin:0 0 24px}input,button{width:100%;box-sizing:border-box;padding:12px;font:inherit;border-radius:6px;margin-top:10px}
+    h1{display:flex;align-items:center;gap:10px;font-size:24px;margin:0 0 24px}input,button{width:100%;box-sizing:border-box;padding:12px;font:inherit;border-radius:6px;margin-top:10px}
     input{border:1px solid #bcc9d9}button{background:#1f3864;color:white;border:0;cursor:pointer}</style>
-    <form method="post" action="/login"><h1>Kirti Chemicals</h1>
+    <form method="post" action="/login"><h1><img src="/mousetrap.png" alt="" width="36" height="36">Mousetrap</h1>
     <label>Web password<input name="password" type="password" autocomplete="current-password" required></label>
     ${failed ? "<p>Check the password and try again.</p>" : ""}
     <button>Sign in</button></form></html>`, {
     status: failed ? 401 : 200,
     headers: { ...headers, "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" },
+      "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" },
   });
 }
 
@@ -33,6 +34,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === "/mousetrap.png" && request.method === "GET") {
+      return env.ASSETS.fetch(request);
+    }
     const agent = path === "/api/mcp" || (path === "/api/pdf" && request.method === "GET" && request.headers.has("authorization"));
     if (agent) {
       if (!matches(request.headers.get("authorization") ?? "", `Bearer ${env.MCP_KEY}`) || !env.MCP_KEY) {

@@ -16,3 +16,4 @@
 - Locking the draft when the first number is reserved lets web and MCP retries reuse the snapshot and keeps the invoice and challan counters independent.
 - Issued documents must show their saved rates and totals in the editor as well as the PDF. A later price change exposed a mismatch between the two views.
 - A narrow phone needs a compact toolbar and a readable preview. Test the smallest width with all actions present, including Print and Sign out.
+- The sign-in page needs access to the platform icon before authentication. The Worker serves that icon separately from the protected document assets.

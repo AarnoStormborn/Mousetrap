@@ -141,7 +141,7 @@
 
 .catalogue input:not([type="checkbox"]), .catalogue textarea, .catalogue select {
   display: block;
-  background: white;
+  background-color: white;
   width: 100%;
   min-width: 0;
   border: 1px solid #bcc9d9;
@@ -151,6 +151,10 @@
   font: inherit;
   font-size: 14px;
   font-weight: 400;
+}
+
+.catalogue select {
+  padding-right: 36px;
 }
 
 .catalogue label > :is(input, select, textarea):not([type="checkbox"]) {

@@ -22,7 +22,7 @@
   width: 100%;
   border: 1px solid #bcc9d9;
   border-radius: 6px;
-  background: white;
+  background-color: white;
   color: #172d50;
   font: 400 14px system-ui;
   padding: 10px;
@@ -31,6 +31,10 @@
 
 .draft-bar select {
   width: min(40%, 320px);
+}
+
+.generator select {
+  padding-right: 36px;
 }
 
 .generator button {
@@ -286,6 +290,10 @@
     font-size: 16px;
     padding: 8px;
     height: 44px;
+  }
+
+  .generator select {
+    padding-right: 36px;
   }
 
   .details label:nth-child(n+5) {
